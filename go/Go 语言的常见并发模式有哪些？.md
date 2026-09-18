@@ -49,7 +49,7 @@ func fetchFromSources() {
 ### 2\. 非阻塞操作：用 default 避免卡住
 
 普通的通道读写是阻塞的：没东西读就等，没地方写也等。但有时候你不想等，这时候 `default` 就派上用场了。
-```
+```go
 select {
 case msg := <-ch:
     fmt.Println("收到:", msg)
