@@ -1,4 +1,4 @@
-导语 | Golang 为并发编程提供了多种并发原语(Mutex、 [RWMutex](https://zhida.zhihu.com/search?content_id=230667068&content_type=Article&match_order=1&q=RWMutex&zhida_source=entity) 、sync.Map)，用于临界区的数据访问和保护；开发应用时，面对不同的场景如何选择合适的并发原语，使功能正常实现的同时提供更高的性能；在互联网应用中，由并发原语保护的临界区从本质上来说无非三种情况：读多写少、写多读少、读写一致。 上篇文章介绍了 sync.RWMutex并发原语，其适用于写多读少的场景；Mutex、RWMutex 其保护的都是某个临界状态区，无论是访问、存储都使用锁进行保护；当操作频繁且要求性能的情况下，锁的优化已无法满足业务需求，此时就需要考虑额外的方式来提升性能。对于读多写少的场景，最常用的方式是进行读写分离，将访问压力分散至其它组件。
+导语 | Golang 为并发编程提供了多种并发原语(Mutex、 [RWMutex](https://zhida.zhihu.com/search?content_id=230667068&content_type=Article&match_order=1&q=RWMutex&zhida_source=entity) 、sync.Map)，用于临界区的数据访问和保护；开发应用时，面对不同的场景如何选择合适的并发原语，使功能正常实现的同时提供更高的性能；在互联网应用中，由并发原语保护的临界区从本质上来说无非三种情况：读多写少、写多读少、读写一致。 上篇文章介绍了 sync.RWMutex并发原语，其适用于**写多读少**的场景；Mutex、RWMutex 其保护的都是某个临界状态区，无论是访问、存储都使用锁进行保护；当操作频繁且要求性能的情况下，锁的优化已无法满足业务需求，此时就需要考虑额外的方式来提升性能。对于**读多写少**的场景，最常用的方式是进行读写分离，将访问压力分散至其它组件。
 
 Golang为了支持读多写少的场景，提供了sync.Map并发原语，由普通map、Mutex与原子变量组合而成，作为一个并发安全的map，部分情况下读、写数据通过原子操作避免加锁，从而提高临界区访问的性能，同时在高并发的情况下仍能保证数据的准确性，支持Load、Store、 Delete、 Range等操作，可以实现对sync.Map的遍历以及根据key获取value；sync.Map可以有效地替代锁的使用，提高程序的执行效率。
 

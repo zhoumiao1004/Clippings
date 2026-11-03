@@ -249,7 +249,7 @@ type canceler interface {
 
 竞争问题是并发编程中一个常见且棘手的问题。你可以运行下面的代码，观察其输出结果：
 
-```
+```go
 import (
     "fmt"
     "sync"
@@ -509,7 +509,7 @@ func WithCancel(parent Context) (ctx Context, cancel CancelFunc) {
 
 其对外暴露的构造方法是 `WithDeadline` （ `WithTimeout` 是把 `timeout` 转成 `deadline` 再调它）。
 
-```
+```go
 func WithDeadlineCause(parent Context, d time.Time error) (Context, CancelFunc) {
     // ...
     if c.err == nil {
@@ -527,7 +527,7 @@ go运行12345678910
 
 此外， `context` 包还有一个 **兜底方案** ，当父 `context` 既不是 `*cancelCtx` ，也没有实现 `afterFuncer` 时，就用独立 goroutine 去“监听”父 context 的完成事件，并把取消信号转发给当前 child。
 
-```
+```go
 func (c *cancelCtx) propagateCancel(parent Context, child canceler) {
     // ...
     goroutines.Add(1)
@@ -559,7 +559,7 @@ go运行1234567891011
 
 ### 级联任务取消
 
-```
+```go
 import (
     "context"
     "errors"
@@ -633,7 +633,7 @@ PASS
 
 如何定位“谁取消了请求”？就可以用到 `Cause()` 或者 `Err()` 方法。
 
-```
+```go
 import (
     "github.com/gin-gonic/gin"
     "net/http"
@@ -657,9 +657,8 @@ func NewRouter() *gin.Engine {
     })
     return r
 }
-go运行1234567891011121314151617181920212223
 ```
-```
+```go
 import (
     "context"
     "encoding/json"
@@ -738,14 +737,13 @@ func TestHTTPClientContextCanceled(t *testing.T) {
     require.Error(t, err)
     assert.ErrorIs(t, err, context.Canceled)
 }
-
 ```
 
 ### HTTP 请求取消
 
 最后，回到最开始的例子：柳同学还不甘心写代码验证，用 `<-c.Request.Context().Done()` 写代码验证，打开浏览器访问 `/test` 后立刻关闭标签页，日志果然打印 `context canceled` 。
 
-```
+```go
 func NewServer() *gin.Engine {
     r := gin.New()
 
@@ -762,5 +760,4 @@ func NewServer() *gin.Engine {
 
     return r
 }
-
 ```
