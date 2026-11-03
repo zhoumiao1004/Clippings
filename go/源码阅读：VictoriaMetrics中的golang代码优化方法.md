@@ -40,8 +40,7 @@ vm-storage提供了机制让查询协程主动让出，在写入队列满的时�
 具体的细节请看我的这篇分析文章：《 [VictoriaMetrics中协程优先级的处理方式](https://link.zhihu.com/?target=https%3A//www.cnblogs.com/ahfuzhang/p/15847860.html) 》
 
 ## 特定的成员有特定的锁
-
-```
+```go
 // Table represents mergeset table.  // 索引部分的table对象
 type Table struct {
 ​
