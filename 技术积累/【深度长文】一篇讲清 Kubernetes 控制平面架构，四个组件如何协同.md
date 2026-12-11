@@ -1,4 +1,4 @@
-		### 引言
+### 引言
 
 很多人第一次接触 Kubernetes，记住的是一串组件名称： `API Server` 、 `etcd` 、 `Scheduler` 、 `Controller Manager` 、 `kubelet` 。再往后一些，会知道 `Deployment` 管副本， `Scheduler` 管调度， `Operator` 能做自动化运维。但如果继续追问一步：一个 `Pod` 为什么会出现在某台节点上，一个 `CRD` 为什么能像原生资源一样被 `kubectl get` 到，一个数据库 `Operator` 为什么能够自动扩容、备份与故障恢复，就需要我们对于K8S的组件工作原理和它们之间的编排协同（orchestration）有深刻的理解。
 
