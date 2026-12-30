@@ -8,7 +8,7 @@ VictoriaMetrics监控组件（以下简称VM）号称比Prometheus快了至少3�
 
 see： [victoria-metrics-1.72.0/blob/master/VictoriaMetrics-1.72.0-cluster/lib/cgroup/cpu.go](https://link.zhihu.com/?target=https%3A//github.com/ahfuzhang/victoria-metrics-1.72.0/blob/master/VictoriaMetrics-1.72.0-cluster/lib/cgroup/cpu.go)
 
-```
+```go
 // AvailableCPUs returns the number of available CPU cores for the app.
 func AvailableCPUs() int {
     return runtime.GOMAXPROCS(-1)
@@ -331,7 +331,7 @@ VM自己就是一个监控系统，但是vm-storage内部的监控数据上报�
 
 see: [VictoriaMetrics-1.72.0-cluster/lib/storage/storage.go](https://link.zhihu.com/?target=https%3A//github.com/ahfuzhang/victoria-metrics-1.72.0/blob/63987bc868a6983bc94192ed24136590016575c8/VictoriaMetrics-1.72.0-cluster/lib/storage/storage.go%23L509)
 
-```
+```go
 // UpdateMetrics updates m with metrics from s.
 func (s *Storage) UpdateMetrics(m *Metrics) {
     m.RowsAddedTotal = atomic.LoadUint64(&rowsAddedTotal)
@@ -346,7 +346,7 @@ func (s *Storage) UpdateMetrics(m *Metrics) {
 
 see: VictoriaMetrics-1.72.0-cluster/lib/storage/part.go
 
-```
+```go
 func getMaxCachedIndexBlocksPerPart() int {
     maxCachedIndexBlocksPerPartOnce.Do(func() {
         n := memory.Allowed() / 1024 / 1024 / 8
@@ -383,7 +383,7 @@ var (
 
 VM团队应该是在编码规范上强制约定了for循环的写法。代码中几乎所有的数组循环都只有下标部分：
 
-```
+```go
 func (riss *rawItemsShards) Len() int {
     n := 0
     for i := range riss.shards {
@@ -397,7 +397,7 @@ func (riss *rawItemsShards) Len() int {
 
 1. 如果数组不是结构体数组，上面的写法没有任何性能优化的收益；
 2. 如果数组非常大，反而会拖慢——因为直接访问数组下标，必然产生数据越界检查的两条指令。
-```
+```go
 idx := 2
 a := arrary[idx]
 其实被编译成了这样的代码：
@@ -410,7 +410,7 @@ if idx<0 || idx>=len(array){
 
 ## 通过fasttime来减少 time.Now().Unix()的调用
 
-```
+```go
 func init() {
     go func() {
         ticker := time.NewTicker(time.Second)
